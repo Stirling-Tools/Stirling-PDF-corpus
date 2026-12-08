@@ -48,6 +48,7 @@ character counts from `scripts/pdfium_open.mjs`, or the PDFium error code),
 | `conformance/pdfa/` | 20 | Passing PDF/A-1b (tagged and untagged), 2b, 2u, 3b and 4 controls, a valid 3b with an XML invoice attached, and thirteen files that each break one rule. The rule is named in the notes. |
 | `conformance/pdfua/` | 13 | A passing PDF/UA-1 control, LibreOffice's own PDF/UA export (which fails on its link), and eleven files that each break one thing; one of them, an orphaned heading, passes veraPDF 1.30. |
 | `scans/` | 18 | Scanned pages made from our own documents: skew, noise, punch holes, upside down, sideways under `/Rotate`, fax resolution, CCITT G4, JBIG2, strips, mixed raster content, inverted CMYK JPEG, 16-bit, a book spread, a phone photo, a blank back page, and OCR layers that are offset, doubled or from another page. |
+| `scans-ocr-faults/` | 13 | Scans OCR'd by OCRmyPDF whose text layer is wrong in one way each (junk read off redaction boxes, a layer at half scale or upright over sideways pixels, an upside-down page read as nonsense, salt-and-pepper specks, 50 dpi, the wrong language model), with six controls that should be trusted: clean, negative, sideways, skewed and noisy, and Chinese and French read with their own models. From `scripts/scans/make_ocr_faults.py`. |
 | `tables/` | 13 | Tables without rules, with merged cells, nested, shaded, rules only, rotated headers, right to left, financial, multi-line, drawn in text, across pages, and a spreadsheet printed across and down. |
 | `languages/` | 8 | Bidirectional text, Arabic with vowels and tatweel, Urdu Nastaliq, Hebrew with niqqud, Thai and Lao, Unicode normalisation and look-alikes, invisible characters and emoji sequences, vertical Japanese with ruby, and four right-to-left pages. |
 | `tools/` | 17 | Inputs for particular tools: real signatures with and without a later edit, QR separator sheets, unapplied redactions, duplicate pages, XFA, a portfolio, two hybrid-reference layouts, broken linearisation, a right-to-left booklet and a pair for compare. |
@@ -138,6 +139,9 @@ with no text and no images, which blank-page detection has to render to see.
   editing the LibreOffice exports through qpdf's JSON (`pdfjson.py`).
 - `scripts/scans/make_scans.py REPORT_PDF UDHR_DIR OUT_DIR` builds `scans/` with poppler,
   ImageMagick, jbig2enc and OCRmyPDF.
+- `scripts/scans/make_ocr_faults.py REPORT_PDF UDHR_DIR OUT_DIR` builds `scans-ocr-faults/` from
+  `producers/pdflatex-report.pdf` and `multilingual-udhr/`. Stirling-PDF's fat Docker image has every
+  tool it needs; run it there with `--network=none`.
 - `scripts/tools/make_tool_cases.py RENDERED_DIR OUT_DIR` and `scripts/tools/ToolCases.java`
   (PDFBox 3.0, BouncyCastle 1.85 and ZXing 3.5 on the classpath) build `tools/`. The
   signing key is generated and thrown away on each run.
